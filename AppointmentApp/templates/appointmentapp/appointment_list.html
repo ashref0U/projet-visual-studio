@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}My appointments{% endblock %}
+{% block content %}
+<section class="page-heading">
+    <div>
+        <p class="eyebrow">Medical dashboard</p>
+        <h1>Appointments</h1>
+    </div>
+    <a class="button" href="{% url 'appointment_create' %}">+ New appointment</a>
+</section>
+
+<section class="card">
+    <div class="card-header">
+        <div>
+            <h2>{{ card_title }}</h2>
+            <p>{{ appointments|length }} appointment{{ appointments|length|pluralize }}</p>
+        </div>
+        <div class="appointment-filters" aria-label="Appointment date filters">
+            <a class="{% if active_filter == 'all' %}active{% endif %}" href="{% url 'appointment_list' %}">
+                All
+            </a>
+            <a class="{% if active_filter == 'today' %}active{% endif %}" href="?filter=today">
+                Today
+            </a>
+            <a class="{% if active_filter == 'past' %}active{% endif %}" href="?filter=past">
+                Past
+            </a>
+        </div>
+    </div>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Doctor</th>
+                    <th>Patient</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Reason</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for appointment in appointments %}
+                <tr>
+                    <td data-label="Doctor">{{ appointment.doctor }}</td>
+                    <td data-label="Patient">{{ appointment.patient }}</td>
+                    <td data-label="Date">{{ appointment.appointment_date|date:"M d, Y - H:i" }}</td>
+                    <td data-label="Status">
+                        <span class="status status-{{ appointment.status|lower }}">
+                            {{ appointment.get_status_display }}
+                        </span>
+                    </td>
+                    <td data-label="Reason">{{ appointment.reason|default:"-" }}</td>
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="5" class="empty-state">
+                        <strong>No appointments yet</strong>
+                        <span>Create a new appointment to get started.</span>
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

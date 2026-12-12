@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Complete patient profile{% endblock %}
+{% block content %}
+<h1>Complete your patient profile</h1>
+<p>Enter your patient details before requesting an appointment.</p>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Continue</button>
+</form>
+{% endblock %}

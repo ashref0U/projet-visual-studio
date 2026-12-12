@@ -1,0 +1,25 @@
+<h1>Doctor List</h1>
+<table>
+    <tr>
+        <td>licence number</td>
+        <td>First Name</td>
+        <td>Last Name</td>
+        <td>Phone number
+
+        </td>
+        <td>Actions</td>
+
+        {% for doctor in doctors %}
+
+    </tr>
+    
+        <td>{{ doctor.licence_number }}</td>
+        <td>{{ doctor.first_name }}</td>
+        <td>{{ doctor.last_name }}</td>
+        <td>{{ doctor.phone_number }}</td>
+        <td>
+            <a href="{%url 'account : doctor_details' doctor. id%}">Details</a>"}
+        </td>
+    </tr>
+    {% endfor %}
+</table> 
