@@ -31,7 +31,7 @@ urlpatterns = [
     path('Quit/', logout_view, name='logout'),
     path('appointments/', appointment_views.appointment_list, name='appointment_list'),
     path('appointments/new/', appointment_views.appointment_create, name='appointment_create'),
-    path('api/', include('AppointmentApp.api_urls')),
+    path('api/', include('AppointmentApp.urls')),
 ]
 
 if settings.DEBUG:
